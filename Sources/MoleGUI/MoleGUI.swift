@@ -12,6 +12,7 @@ struct MoleGUIApp: App {
         }
         .windowStyle(.hiddenTitleBar)
         .windowResizability(.automatic)
+        .defaultPosition(.center)
 
         MenuBarExtra("Mole", systemImage: "terminal.fill") {
             VStack(alignment: .leading, spacing: 6) {

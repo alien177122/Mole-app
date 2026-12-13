@@ -94,7 +94,7 @@ struct ContentView: View {
                 }
                 .padding(12)
             }
-            .frame(width: 200)
+            .frame(width: 220)
             .background(MoleTheme.panel)
 
             Divider().background(MoleTheme.border)

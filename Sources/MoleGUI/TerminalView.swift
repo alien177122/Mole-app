@@ -5,7 +5,7 @@ struct TerminalOutputView: View {
     var body: some View {
         ScrollViewReader { proxy in
             ScrollView {
-                Text(text.isEmpty ? " " : text)
+                Text(text.isEmpty ? " " : Translation.translate(text))
                     .font(MoleTheme.monoSmall)
                     .foregroundColor(MoleTheme.text)
                     .frame(maxWidth: .infinity, alignment: .leading)

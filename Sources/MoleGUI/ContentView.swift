@@ -3,6 +3,7 @@ import SwiftUI
 struct ContentView: View {
     @State private var selection: Section = .dashboard
     @AppStorage("appLanguage") private var appLanguage: String = "system"
+    @AppStorage("themeMode") private var themeMode: String = "system"
 
     enum Section: String, CaseIterable, Identifiable {
         case dashboard = "dashboard"
@@ -70,6 +71,16 @@ struct ContentView: View {
                     .pickerStyle(.menu)
                     .font(MoleTheme.monoSmall)
                     .frame(maxWidth: .infinity, alignment: .leading)
+
+                    Picker("", selection: $themeMode) {
+                        Text("System").tag("system")
+                        Text("Light").tag("light")
+                        Text("Dark").tag("dark")
+                    }
+                    .pickerStyle(.menu)
+                    .font(MoleTheme.monoSmall)
+                    .frame(maxWidth: .infinity, alignment: .leading)
+
                     Text("v1.77.0")
                         .font(MoleTheme.monoSmall)
                         .foregroundColor(MoleTheme.muted)
@@ -83,7 +94,7 @@ struct ContentView: View {
 
             Group {
                 switch selection {
-                case .dashboard: DashboardView()
+                case .dashboard: DashboardView(selection: $selection)
                 case .clean: CleanView()
                 case .uninstall: UninstallView()
                 case .optimize: OptimizeView()
@@ -99,6 +110,7 @@ struct ContentView: View {
         }
         .frame(minWidth: 780, minHeight: 520)
         .background(MoleTheme.background)
+        .preferredColorScheme(themeMode == "system" ? nil : (themeMode == "dark" ? .dark : .light))
     }
 }
 

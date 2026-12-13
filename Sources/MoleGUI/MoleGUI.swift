@@ -4,6 +4,7 @@ import SwiftUI
 struct MoleGUIApp: App {
     @StateObject private var statusRunner = CommandRunner()
     @State private var healthScore: Int = 0
+    @AppStorage("themeMode") private var themeMode: String = "system"
 
     var body: some Scene {
         WindowGroup {

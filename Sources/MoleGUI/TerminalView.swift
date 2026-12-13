@@ -5,13 +5,25 @@ struct TerminalOutputView: View {
     var body: some View {
         ScrollViewReader { proxy in
             ScrollView {
-                Text(text.isEmpty ? " " : Translation.translate(text))
-                    .font(MoleTheme.monoSmall)
-                    .foregroundColor(MoleTheme.text)
-                    .frame(maxWidth: .infinity, alignment: .leading)
-                    .textSelection(.enabled)
-                    .padding(12)
-                    .id("bottom")
+                VStack(alignment: .leading, spacing: 8) {
+                    Text(text.isEmpty ? " " : text)
+                        .font(MoleTheme.monoSmall)
+                        .foregroundColor(MoleTheme.text)
+                        .textSelection(.enabled)
+                    if L10n.currentLanguage != "en" && !text.isEmpty {
+                        Divider()
+                        Text("--- \(L10n.string("translation")) ---")
+                            .font(MoleTheme.monoSmall)
+                            .foregroundColor(MoleTheme.muted)
+                        Text(Translation.translate(text))
+                            .font(MoleTheme.monoSmall)
+                            .foregroundColor(MoleTheme.text)
+                            .textSelection(.enabled)
+                    }
+                }
+                .frame(maxWidth: .infinity, alignment: .leading)
+                .padding(12)
+                .id("bottom")
             }
             .background(MoleTheme.background)
             .onChange(of: text) { _, _ in

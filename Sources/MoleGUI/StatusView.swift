@@ -6,32 +6,22 @@ struct StatusView: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: 16) {
-            CommandCard(title: "Status", subtitle: "Monitor system health") {
+            CommandCard(title: L10n.string("status.title"), subtitle: L10n.string("status.subtitle")) {
                 HStack(spacing: 12) {
-                    Button {
+                    RunButton(isRunning: runner.isRunning, label: L10n.string("refresh"), runningLabel: L10n.string("running")) {
                         runner.run(["status"])
-                    } label: {
-                        Text(runner.isRunning ? "Running..." : "Refresh")
-                            .font(MoleTheme.mono.weight(.semibold))
-                            .foregroundColor(.black)
-                            .padding(.horizontal, 18)
-                            .padding(.vertical, 8)
-                            .background(MoleTheme.accent)
-                            .cornerRadius(6)
                     }
-                    .buttonStyle(.plain)
-                    .disabled(runner.isRunning)
                     Spacer()
                 }
 
                 if let m = model {
-                    LazyVGrid(columns: [GridItem(.flexible()), GridItem(.flexible()), GridItem(.flexible())], spacing: 12) {
-                        MetricTile(title: "Host", value: m.host ?? "—", icon: "desktopcomputer")
-                        MetricTile(title: "Health", value: "\(m.health_score ?? 0)", icon: "heart.fill", accent: scoreColor(m.health_score))
-                        MetricTile(title: "Uptime", value: m.uptime ?? "—", icon: "clock")
-                        MetricTile(title: "CPU", value: String(format: "%.1f%%", m.cpu?.usage ?? 0), icon: "cpu")
-                        MetricTile(title: "Memory", value: String(format: "%.1f%%", m.memory?.used_percent ?? 0), icon: "memorychip")
-                        MetricTile(title: "Disk", value: m.hardware?.disk_size ?? "—", icon: "internaldrive")
+                    LazyVGrid(columns: [GridItem(.adaptive(minimum: 150))], spacing: 12) {
+                        MetricTile(title: L10n.string("host"), value: m.host ?? "—", icon: "desktopcomputer")
+                        MetricTile(title: L10n.string("health"), value: "\(m.health_score ?? 0)", icon: "heart.fill", accent: scoreColor(m.health_score))
+                        MetricTile(title: L10n.string("uptime"), value: m.uptime ?? "—", icon: "clock")
+                        MetricTile(title: L10n.string("cpu"), value: String(format: "%.1f%%", m.cpu?.usage ?? 0), icon: "cpu")
+                        MetricTile(title: L10n.string("memory"), value: String(format: "%.1f%%", m.memory?.used_percent ?? 0), icon: "memorychip")
+                        MetricTile(title: L10n.string("disk"), value: m.hardware?.disk_size ?? "—", icon: "internaldrive")
                     }
                     if let msg = m.health_score_msg {
                         Text(msg)

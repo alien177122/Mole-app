@@ -7,30 +7,20 @@ struct OptimizeView: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: 16) {
-            CommandCard(title: "Optimize", subtitle: "Refresh caches and services") {
+            CommandCard(title: L10n.string("optimize.title"), subtitle: L10n.string("optimize.subtitle")) {
                 HStack(spacing: 12) {
-                    Toggle("Dry run", isOn: $dryRun)
+                    Toggle(L10n.string("dryrun"), isOn: $dryRun)
                         .toggleStyle(.switch)
                         .foregroundColor(MoleTheme.text)
-                    Toggle("Whitelist", isOn: $whitelist)
+                    Toggle(L10n.string("whitelist"), isOn: $whitelist)
                         .toggleStyle(.switch)
                         .foregroundColor(MoleTheme.text)
                     Spacer()
-                    Button {
+                    RunButton(isRunning: runner.isRunning) {
                         var args = ["optimize"]
                         if whitelist { args.append("--whitelist") }
                         runner.run(args, dryRun: dryRun)
-                    } label: {
-                        Text(runner.isRunning ? "Running..." : "Run")
-                            .font(MoleTheme.mono.weight(.semibold))
-                            .foregroundColor(.black)
-                            .padding(.horizontal, 18)
-                            .padding(.vertical, 8)
-                            .background(MoleTheme.accent)
-                            .cornerRadius(6)
                     }
-                    .buttonStyle(.plain)
-                    .disabled(runner.isRunning)
                 }
                 TerminalOutputView(text: runner.output)
                     .frame(height: 360)

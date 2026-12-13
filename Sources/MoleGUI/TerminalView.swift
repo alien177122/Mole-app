@@ -21,6 +21,33 @@ struct TerminalOutputView: View {
     }
 }
 
+struct RunButton: View {
+    let isRunning: Bool
+    var label: String = L10n.string("run")
+    var runningLabel: String = L10n.string("running")
+    let action: () -> Void
+    var body: some View {
+        Button(action: action) {
+            HStack(spacing: 8) {
+                if isRunning {
+                    ProgressView()
+                        .controlSize(.small)
+                        .tint(.black)
+                }
+                Text(isRunning ? runningLabel : label)
+                    .font(MoleTheme.mono.weight(.semibold))
+                    .foregroundColor(.black)
+            }
+            .padding(.horizontal, 18)
+            .padding(.vertical, 8)
+            .background(MoleTheme.accent)
+            .cornerRadius(6)
+        }
+        .buttonStyle(.plain)
+        .disabled(isRunning)
+    }
+}
+
 struct CommandCard<Content: View>: View {
     let title: String
     let subtitle: String

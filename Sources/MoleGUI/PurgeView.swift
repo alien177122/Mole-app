@@ -6,25 +6,15 @@ struct PurgeView: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: 16) {
-            CommandCard(title: "Purge", subtitle: "Remove old project artifacts") {
+            CommandCard(title: L10n.string("purge.title"), subtitle: L10n.string("purge.subtitle")) {
                 HStack(spacing: 12) {
-                    Toggle("Dry run", isOn: $dryRun)
+                    Toggle(L10n.string("dryrun"), isOn: $dryRun)
                         .toggleStyle(.switch)
                         .foregroundColor(MoleTheme.text)
                     Spacer()
-                    Button {
+                    RunButton(isRunning: runner.isRunning) {
                         runner.run(["purge"], dryRun: dryRun)
-                    } label: {
-                        Text(runner.isRunning ? "Running..." : "Run")
-                            .font(MoleTheme.mono.weight(.semibold))
-                            .foregroundColor(.black)
-                            .padding(.horizontal, 18)
-                            .padding(.vertical, 8)
-                            .background(MoleTheme.accent)
-                            .cornerRadius(6)
                     }
-                    .buttonStyle(.plain)
-                    .disabled(runner.isRunning)
                 }
                 TerminalOutputView(text: runner.output)
                     .frame(height: 360)

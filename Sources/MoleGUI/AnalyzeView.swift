@@ -6,9 +6,9 @@ struct AnalyzeView: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: 16) {
-            CommandCard(title: "Analyze", subtitle: "Explore disk usage") {
+            CommandCard(title: L10n.string("analyze.title"), subtitle: L10n.string("analyze.subtitle")) {
                 HStack(spacing: 12) {
-                    TextField("Path (optional, e.g. /Volumes)", text: $path)
+                    TextField(L10n.string("path.placeholder"), text: $path)
                         .textFieldStyle(.plain)
                         .font(MoleTheme.mono)
                         .foregroundColor(MoleTheme.text)
@@ -16,21 +16,11 @@ struct AnalyzeView: View {
                         .background(MoleTheme.panel)
                         .cornerRadius(6)
                         .overlay(RoundedRectangle(cornerRadius: 6).stroke(MoleTheme.border, lineWidth: 1))
-                    Button {
+                    RunButton(isRunning: runner.isRunning) {
                         var args = ["analyze"]
                         if !path.isEmpty { args.append(path) }
                         runner.run(args)
-                    } label: {
-                        Text(runner.isRunning ? "Running..." : "Run")
-                            .font(MoleTheme.mono.weight(.semibold))
-                            .foregroundColor(.black)
-                            .padding(.horizontal, 18)
-                            .padding(.vertical, 8)
-                            .background(MoleTheme.accent)
-                            .cornerRadius(6)
                     }
-                    .buttonStyle(.plain)
-                    .disabled(runner.isRunning)
                 }
                 TerminalOutputView(text: runner.output)
                     .frame(height: 360)

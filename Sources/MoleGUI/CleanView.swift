@@ -7,30 +7,20 @@ struct CleanView: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: 16) {
-            CommandCard(title: "Clean", subtitle: "Free disk space — caches, logs, temp files") {
+            CommandCard(title: L10n.string("clean.title"), subtitle: L10n.string("clean.subtitle")) {
                 HStack(spacing: 12) {
-                    Toggle("Dry run", isOn: $dryRun)
+                    Toggle(L10n.string("dryrun"), isOn: $dryRun)
                         .toggleStyle(.switch)
                         .foregroundColor(MoleTheme.text)
-                    Toggle("Whitelist", isOn: $whitelist)
+                    Toggle(L10n.string("whitelist"), isOn: $whitelist)
                         .toggleStyle(.switch)
                         .foregroundColor(MoleTheme.text)
                     Spacer()
-                    Button {
+                    RunButton(isRunning: runner.isRunning) {
                         var args = ["clean"]
                         if whitelist { args.append("--whitelist") }
                         runner.run(args, dryRun: dryRun)
-                    } label: {
-                        Text(runner.isRunning ? "Running..." : "Run")
-                            .font(MoleTheme.mono.weight(.semibold))
-                            .foregroundColor(.black)
-                            .padding(.horizontal, 18)
-                            .padding(.vertical, 8)
-                            .background(MoleTheme.accent)
-                            .cornerRadius(6)
                     }
-                    .buttonStyle(.plain)
-                    .disabled(runner.isRunning)
 
                     if runner.isRunning {
                         Button("Stop") { runner.cancel() }

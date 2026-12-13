@@ -4,14 +4,25 @@ struct ContentView: View {
     @State private var selection: Section = .dashboard
 
     enum Section: String, CaseIterable, Identifiable {
-        case dashboard = "Dashboard"
-        case clean = "Clean"
-        case uninstall = "Uninstall"
-        case optimize = "Optimize"
-        case analyze = "Analyze"
-        case status = "Status"
-        case purge = "Purge"
+        case dashboard = "dashboard"
+        case clean = "clean"
+        case uninstall = "uninstall"
+        case optimize = "optimize"
+        case analyze = "analyze"
+        case status = "status"
+        case purge = "purge"
         var id: String { rawValue }
+        var title: String {
+            switch self {
+            case .dashboard: return L10n.string("nav.dashboard")
+            case .clean: return L10n.string("nav.clean")
+            case .uninstall: return L10n.string("nav.uninstall")
+            case .optimize: return L10n.string("nav.optimize")
+            case .analyze: return L10n.string("nav.analyze")
+            case .status: return L10n.string("nav.status")
+            case .purge: return L10n.string("nav.purge")
+            }
+        }
         var icon: String {
             switch self {
             case .dashboard: return "terminal"
@@ -45,7 +56,7 @@ struct ContentView: View {
                         HStack(spacing: 10) {
                             Image(systemName: sec.icon)
                                 .frame(width: 18)
-                            Text(sec.rawValue)
+                            Text(sec.title)
                                 .font(MoleTheme.mono)
                             Spacer()
                         }

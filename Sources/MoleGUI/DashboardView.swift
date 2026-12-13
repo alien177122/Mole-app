@@ -3,20 +3,20 @@ import SwiftUI
 struct DashboardView: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 20) {
-            Text("Dashboard")
+            Text(L10n.string("dashboard.title"))
                 .font(MoleTheme.monoTitle)
                 .foregroundColor(MoleTheme.accent)
-            Text("Mole — deep clean and optimize your Mac.")
+            Text(L10n.string("dashboard.subtitle"))
                 .font(MoleTheme.mono)
                 .foregroundColor(MoleTheme.muted)
 
-            LazyVGrid(columns: [GridItem(.flexible()), GridItem(.flexible())], spacing: 16) {
-                DashTile(title: "Clean", desc: "Free disk space", icon: "trash", color: MoleTheme.accent)
-                DashTile(title: "Uninstall", desc: "Remove apps fully", icon: "xmark.bin", color: MoleTheme.danger)
-                DashTile(title: "Optimize", desc: "Refresh caches", icon: "bolt", color: MoleTheme.success)
-                DashTile(title: "Analyze", desc: "Disk usage", icon: "chart.bar", color: MoleTheme.accent)
-                DashTile(title: "Status", desc: "System health", icon: "heart", color: MoleTheme.success)
-                DashTile(title: "Purge", desc: "Old artifacts", icon: "folder.badge.minus", color: MoleTheme.muted)
+            LazyVGrid(columns: [GridItem(.adaptive(minimum: 180)), GridItem(.adaptive(minimum: 180))], spacing: 16) {
+                DashTile(title: L10n.string("tile.clean"), desc: L10n.string("tile.clean.desc"), icon: "trash", color: MoleTheme.accent)
+                DashTile(title: L10n.string("tile.uninstall"), desc: L10n.string("tile.uninstall.desc"), icon: "xmark.bin", color: MoleTheme.danger)
+                DashTile(title: L10n.string("tile.optimize"), desc: L10n.string("tile.optimize.desc"), icon: "bolt", color: MoleTheme.success)
+                DashTile(title: L10n.string("tile.analyze"), desc: L10n.string("tile.analyze.desc"), icon: "chart.bar", color: MoleTheme.accent)
+                DashTile(title: L10n.string("tile.status"), desc: L10n.string("tile.status.desc"), icon: "heart", color: MoleTheme.success)
+                DashTile(title: L10n.string("tile.purge"), desc: L10n.string("tile.purge.desc"), icon: "folder.badge.minus", color: MoleTheme.muted)
             }
             Spacer()
         }

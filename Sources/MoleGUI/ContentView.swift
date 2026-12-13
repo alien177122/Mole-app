@@ -2,6 +2,7 @@ import SwiftUI
 
 struct ContentView: View {
     @State private var selection: Section = .dashboard
+    @AppStorage("appLanguage") private var appLanguage: String = "system"
 
     enum Section: String, CaseIterable, Identifiable {
         case dashboard = "dashboard"
@@ -70,10 +71,24 @@ struct ContentView: View {
                     .padding(.horizontal, 8)
                 }
                 Spacer()
-                Text("v1.77.0")
+                VStack(alignment: .leading, spacing: 8) {
+                    Picker("", selection: $appLanguage) {
+                        Text("System").tag("system")
+                        Text("English").tag("en")
+                        Text("Русский").tag("ru")
+                        Text("Español").tag("es")
+                        Text("Français").tag("fr")
+                        Text("Deutsch").tag("de")
+                        Text("中文").tag("zh-Hans")
+                    }
+                    .pickerStyle(.menu)
                     .font(MoleTheme.monoSmall)
-                    .foregroundColor(MoleTheme.muted)
-                    .padding(16)
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                    Text("v1.77.0")
+                        .font(MoleTheme.monoSmall)
+                        .foregroundColor(MoleTheme.muted)
+                }
+                .padding(12)
             }
             .frame(width: 200)
             .background(MoleTheme.panel)

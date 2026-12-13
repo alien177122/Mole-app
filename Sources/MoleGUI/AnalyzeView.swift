@@ -29,27 +29,40 @@ struct AnalyzeView: View {
                     ScrollView {
                         VStack(spacing: 6) {
                             ForEach(entries.sorted(by: { $0.size > $1.size })) { entry in
-                                HStack {
-                                    Image(systemName: entry.is_dir ? "folder.fill" : "doc.fill")
-                                        .foregroundColor(MoleTheme.accent)
-                                    VStack(alignment: .leading, spacing: 2) {
-                                        Text(entry.name)
+                                Button {
+                                    path = entry.path
+                                    entries = []
+                                    let args = ["analyze", "--json", entry.path]
+                                    runner.run(args)
+                                } label: {
+                                    HStack {
+                                        Image(systemName: entry.is_dir ? "folder.fill" : "doc.fill")
+                                            .foregroundColor(MoleTheme.accent)
+                                        VStack(alignment: .leading, spacing: 2) {
+                                            Text(entry.name)
+                                                .font(MoleTheme.mono.weight(.semibold))
+                                                .foregroundColor(MoleTheme.text)
+                                                .lineLimit(1)
+                                            Text(entry.path)
+                                                .font(MoleTheme.monoSmall)
+                                                .foregroundColor(MoleTheme.muted)
+                                                .lineLimit(1)
+                                        }
+                                        Spacer()
+                                        Text(formatBytes(entry.size))
                                             .font(MoleTheme.mono.weight(.semibold))
-                                            .foregroundColor(MoleTheme.text)
-                                            .lineLimit(1)
-                                        Text(entry.path)
-                                            .font(MoleTheme.monoSmall)
-                                            .foregroundColor(MoleTheme.muted)
-                                            .lineLimit(1)
+                                            .foregroundColor(MoleTheme.accent)
+                                        if entry.is_dir {
+                                            Image(systemName: "chevron.right")
+                                                .font(.caption)
+                                                .foregroundColor(MoleTheme.muted)
+                                        }
                                     }
-                                    Spacer()
-                                    Text(formatBytes(entry.size))
-                                        .font(MoleTheme.mono.weight(.semibold))
-                                        .foregroundColor(MoleTheme.accent)
+                                    .padding(10)
+                                    .background(MoleTheme.panel)
+                                    .cornerRadius(6)
                                 }
-                                .padding(10)
-                                .background(MoleTheme.panel)
-                                .cornerRadius(6)
+                                .buttonStyle(.plain)
                             }
                         }
                     }

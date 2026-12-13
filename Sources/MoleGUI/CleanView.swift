@@ -21,6 +21,21 @@ struct CleanView: View {
                         if whitelist { args.append("--whitelist") }
                         runner.run(args, dryRun: dryRun)
                     }
+                    Button {
+                        var args = ["clean"]
+                        if whitelist { args.append("--whitelist") }
+                        runner.run(args, dryRun: false)
+                    } label: {
+                        Text(L10n.string("execute"))
+                            .font(MoleTheme.mono.weight(.semibold))
+                            .foregroundColor(.white)
+                            .padding(.horizontal, 18)
+                            .padding(.vertical, 8)
+                            .background(MoleTheme.danger)
+                            .cornerRadius(6)
+                    }
+                    .buttonStyle(.plain)
+                    .disabled(runner.isRunning)
 
                     if runner.isRunning {
                         Button("Stop") { runner.cancel() }

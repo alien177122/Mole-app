@@ -1,0 +1,89 @@
+import SwiftUI
+
+struct ContentView: View {
+    @State private var selection: Section = .dashboard
+
+    enum Section: String, CaseIterable, Identifiable {
+        case dashboard = "Dashboard"
+        case clean = "Clean"
+        case uninstall = "Uninstall"
+        case optimize = "Optimize"
+        case analyze = "Analyze"
+        case status = "Status"
+        case purge = "Purge"
+        var id: String { rawValue }
+        var icon: String {
+            switch self {
+            case .dashboard: return "terminal"
+            case .clean: return "trash"
+            case .uninstall: return "xmark.bin"
+            case .optimize: return "bolt"
+            case .analyze: return "chart.bar"
+            case .status: return "heart"
+            case .purge: return "folder.badge.minus"
+            }
+        }
+    }
+
+    var body: some View {
+        HStack(spacing: 0) {
+            VStack(alignment: .leading, spacing: 2) {
+                HStack {
+                    Text("MOLE")
+                        .font(MoleTheme.monoTitle)
+                        .foregroundColor(MoleTheme.accent)
+                    Spacer()
+                }
+                .padding(.horizontal, 16)
+                .padding(.top, 18)
+                .padding(.bottom, 12)
+
+                ForEach(Section.allCases) { sec in
+                    Button {
+                        selection = sec
+                    } label: {
+                        HStack(spacing: 10) {
+                            Image(systemName: sec.icon)
+                                .frame(width: 18)
+                            Text(sec.rawValue)
+                                .font(MoleTheme.mono)
+                            Spacer()
+                        }
+                        .padding(.horizontal, 12)
+                        .padding(.vertical, 8)
+                        .background(selection == sec ? MoleTheme.accentSoft : Color.clear)
+                        .foregroundColor(selection == sec ? MoleTheme.accent : MoleTheme.text)
+                        .cornerRadius(6)
+                    }
+                    .buttonStyle(.plain)
+                    .padding(.horizontal, 8)
+                }
+                Spacer()
+                Text("v1.77.0")
+                    .font(MoleTheme.monoSmall)
+                    .foregroundColor(MoleTheme.muted)
+                    .padding(16)
+            }
+            .frame(width: 200)
+            .background(MoleTheme.panel)
+
+            Divider().background(MoleTheme.border)
+
+            Group {
+                switch selection {
+                case .dashboard: DashboardView()
+                case .clean: CleanView()
+                case .uninstall: UninstallView()
+                case .optimize: OptimizeView()
+                case .analyze: AnalyzeView()
+                case .status: StatusView()
+                case .purge: PurgeView()
+                }
+            }
+            .frame(maxWidth: .infinity, maxHeight: .infinity)
+            .background(MoleTheme.background)
+        }
+        .frame(minWidth: 780, minHeight: 520)
+        .background(MoleTheme.background)
+    }
+}

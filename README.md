@@ -4,6 +4,8 @@
 
 A native macOS app wrapping the [Mole](https://github.com/tw93/Mole) CLI — deep clean, uninstall, optimize, analyze disk, and monitor system health.
 
+Features: Russian/English localization, menu bar icon, launch at login, notifications, large-file list view, adaptive layout.
+
 Minimalist terminal-inspired UI with an orange accent. Runs real `mo` commands and streams output in-app.
 
 ## Requirements

@@ -46,3 +46,6 @@
 "cpu" = "CPU";
 "memory" = "Memory";
 "disk" = "Disk";
+"settings" = "Settings";
+"launch_at_login" = "Launch at login";
+"notifications" = "Notifications";

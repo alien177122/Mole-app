@@ -18,6 +18,32 @@ struct DashboardView: View {
                 DashTile(title: L10n.string("tile.status"), desc: L10n.string("tile.status.desc"), icon: "heart", color: MoleTheme.success)
                 DashTile(title: L10n.string("tile.purge"), desc: L10n.string("tile.purge.desc"), icon: "folder.badge.minus", color: MoleTheme.muted)
             }
+
+            VStack(alignment: .leading, spacing: 10) {
+                Text(L10n.string("settings"))
+                    .font(MoleTheme.mono.weight(.semibold))
+                    .foregroundColor(MoleTheme.accent)
+                Toggle(L10n.string("launch_at_login"), isOn: Binding(
+                    get: { LaunchAtLogin.isEnabled },
+                    set: { newValue in
+                        do { try LaunchAtLogin.setEnabled(newValue) } catch { }
+                    }
+                ))
+                .toggleStyle(.switch)
+                .foregroundColor(MoleTheme.text)
+
+                Toggle(L10n.string("notifications"), isOn: Binding(
+                    get: { MoleNotifications.isEnabled },
+                    set: { MoleNotifications.setEnabled($0) }
+                ))
+                .toggleStyle(.switch)
+                .foregroundColor(MoleTheme.text)
+            }
+            .padding(16)
+            .background(MoleTheme.panel)
+            .cornerRadius(10)
+            .overlay(RoundedRectangle(cornerRadius: 10).stroke(MoleTheme.border, lineWidth: 1))
+
             Spacer()
         }
         .padding(24)

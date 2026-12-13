@@ -56,6 +56,7 @@ final class CommandRunner: ObservableObject, @unchecked Sendable {
                 self?.exitCode = p.terminationStatus
                 self?.stdoutPipe?.fileHandleForReading.readabilityHandler = nil
                 self?.stderrPipe?.fileHandleForReading.readabilityHandler = nil
+                MoleNotifications.notify(title: "Mole", body: "Command finished (exit \(p.terminationStatus))")
             }
         }
 

@@ -46,3 +46,6 @@
 "cpu" = "ЦП";
 "memory" = "Память";
 "disk" = "Диск";
+"settings" = "Настройки";
+"launch_at_login" = "Запуск при входе";
+"notifications" = "Уведомления";

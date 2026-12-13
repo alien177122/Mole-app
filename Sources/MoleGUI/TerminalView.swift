@@ -26,6 +26,8 @@ struct RunButton: View {
     var label: String = L10n.string("run")
     var runningLabel: String = L10n.string("running")
     let action: () -> Void
+    @State private var hovered = false
+
     var body: some View {
         Button(action: action) {
             HStack(spacing: 8) {
@@ -40,11 +42,14 @@ struct RunButton: View {
             }
             .padding(.horizontal, 18)
             .padding(.vertical, 8)
-            .background(MoleTheme.accent)
+            .background(MoleTheme.accent.opacity(hovered && !isRunning ? 0.85 : 1.0))
             .cornerRadius(6)
+            .scaleEffect(hovered && !isRunning ? 1.05 : 1.0)
         }
         .buttonStyle(.plain)
         .disabled(isRunning)
+        .onHover { hovered = $0 }
+        .animation(.easeInOut(duration: 0.15), value: hovered)
     }
 }
 

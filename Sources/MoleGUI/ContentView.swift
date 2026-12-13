@@ -51,23 +51,9 @@ struct ContentView: View {
                 .padding(.bottom, 12)
 
                 ForEach(Section.allCases) { sec in
-                    Button {
+                    SidebarRow(section: sec, isSelected: selection == sec) {
                         selection = sec
-                    } label: {
-                        HStack(spacing: 10) {
-                            Image(systemName: sec.icon)
-                                .frame(width: 18)
-                            Text(sec.title)
-                                .font(MoleTheme.mono)
-                            Spacer()
-                        }
-                        .padding(.horizontal, 12)
-                        .padding(.vertical, 8)
-                        .background(selection == sec ? MoleTheme.accentSoft : Color.clear)
-                        .foregroundColor(selection == sec ? MoleTheme.accent : MoleTheme.text)
-                        .cornerRadius(6)
                     }
-                    .buttonStyle(.plain)
                     .padding(.horizontal, 8)
                 }
                 Spacer()
@@ -108,8 +94,38 @@ struct ContentView: View {
             }
             .frame(maxWidth: .infinity, maxHeight: .infinity)
             .background(MoleTheme.background)
+            .transition(.opacity.combined(with: .move(edge: .trailing)))
+            .animation(.easeInOut(duration: 0.2), value: selection)
         }
         .frame(minWidth: 780, minHeight: 520)
         .background(MoleTheme.background)
+    }
+}
+
+struct SidebarRow: View {
+    let section: ContentView.Section
+    let isSelected: Bool
+    let action: () -> Void
+    @State private var hovered = false
+
+    var body: some View {
+        Button(action: action) {
+            HStack(spacing: 10) {
+                Image(systemName: section.icon)
+                    .frame(width: 18)
+                Text(section.title)
+                    .font(MoleTheme.mono)
+                Spacer()
+            }
+            .padding(.horizontal, 12)
+            .padding(.vertical, 8)
+            .background(isSelected ? MoleTheme.accentSoft : (hovered ? MoleTheme.panel : Color.clear))
+            .foregroundColor(isSelected ? MoleTheme.accent : MoleTheme.text)
+            .cornerRadius(6)
+            .scaleEffect(hovered ? 1.02 : 1.0)
+        }
+        .buttonStyle(.plain)
+        .onHover { hovered = $0 }
+        .animation(.easeInOut(duration: 0.15), value: hovered)
     }
 }

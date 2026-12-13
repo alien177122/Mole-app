@@ -55,11 +55,14 @@ struct DashTile: View {
     let desc: String
     let icon: String
     let color: Color
+    @State private var hovered = false
+
     var body: some View {
         VStack(alignment: .leading, spacing: 8) {
             Image(systemName: icon)
                 .font(.title2)
                 .foregroundColor(color)
+                .scaleEffect(hovered ? 1.15 : 1.0)
             Text(title)
                 .font(MoleTheme.mono.weight(.semibold))
                 .foregroundColor(MoleTheme.text)
@@ -71,6 +74,10 @@ struct DashTile: View {
         .padding(16)
         .background(MoleTheme.panel)
         .cornerRadius(10)
-        .overlay(RoundedRectangle(cornerRadius: 10).stroke(MoleTheme.border, lineWidth: 1))
+        .overlay(RoundedRectangle(cornerRadius: 10).stroke(hovered ? MoleTheme.accent : MoleTheme.border, lineWidth: hovered ? 1.5 : 1))
+        .scaleEffect(hovered ? 1.03 : 1.0)
+        .shadow(color: hovered ? MoleTheme.accent.opacity(0.25) : .clear, radius: 8, x: 0, y: 4)
+        .onHover { hovered = $0 }
+        .animation(.spring(response: 0.3, dampingFraction: 0.7), value: hovered)
     }
 }

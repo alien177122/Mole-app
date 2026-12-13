@@ -8,6 +8,14 @@ struct StatusView: View {
         VStack(alignment: .leading, spacing: 16) {
             CommandCard(title: L10n.string("status.title"), subtitle: L10n.string("status.subtitle")) {
                 HStack(spacing: 12) {
+                    HStack(spacing: 6) {
+                        Circle()
+                            .fill(MoleTheme.success)
+                            .frame(width: 8, height: 8)
+                        Text("Live")
+                            .font(MoleTheme.monoSmall)
+                            .foregroundColor(MoleTheme.muted)
+                    }
                     RunButton(isRunning: runner.isRunning, label: L10n.string("refresh"), runningLabel: L10n.string("running")) {
                         runner.run(["status"])
                     }
@@ -40,6 +48,9 @@ struct StatusView: View {
         .padding(24)
         .onChange(of: runner.output) { _, _ in
             parse()
+        }
+        .onReceive(Timer.publish(every: 3, on: .main, in: .common).autoconnect()) { _ in
+            if !runner.isRunning { runner.run(["status"]) }
         }
         .onAppear {
             if runner.output.isEmpty { runner.run(["status"]) }
